@@ -184,14 +184,14 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <Image src="/images/AY.png" alt="Anshul Kumar Yadav" width={150} height={150} className="mx-auto mb-4" />
+                <Image src="/images/AY.jpeg" alt="Anshul Kumar Yadav" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Anshul Kumar Yadav</CardTitle>
                 <CardDescription className="text-muted-foreground">ML Engineer</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <Image src="/images/SS.png" alt="Sadaf Siddiqui" width={150} height={150} className="mx-auto mb-4" />
+                <Image src="/images/SS.jpeg" alt="Sadaf Siddiqui" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Sadaf Siddiqui</CardTitle>
                 <CardDescription className="text-muted-foreground">Full Stack Developer</CardDescription>
               </CardHeader>
