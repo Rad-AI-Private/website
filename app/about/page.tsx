@@ -134,21 +134,21 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/BA.jpg" alt="Dr. Bharat Aggarwal" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Dr. Bharat Aggarwal</CardTitle>
                 <CardDescription className="text-primary font-medium">Co-Founder</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/KJ.jpeg" alt="Dr. Kshitij Jadhav" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Dr. Kshitij Jadhav</CardTitle>
                 <CardDescription className="text-primary font-medium">Co-Founder</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/AA.jpeg" alt="Mr. Aniket Aman" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Mr. Aniket Aman</CardTitle>
                 <CardDescription className="text-primary font-medium">Co-Founder</CardDescription>
               </CardHeader>
@@ -159,21 +159,21 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/AS.png" alt="Dr. Amit Kumar Sahu" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Dr. Amit Kumar Sahu</CardTitle>
                 <CardDescription className="text-muted-foreground">Head of Department- Radiology, Max Smart Super Speciality Hospital, Saket, Delhi</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/RB.jpeg" alt="Dr. Richa Bansal" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Dr. Richa Bansal</CardTitle>
                 <CardDescription className="text-muted-foreground">Principal Consultant, Max Super Speciality Hospital, Saket, Delhi</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/KS.png" alt="Dr. Kanika Sekhri Sethi" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Dr. Kanika Sekhri Sethi</CardTitle>
                 <CardDescription className="text-muted-foreground">Head of Department- Radiology, Max Super Speciality Hospital, Dwarka, Delhi</CardDescription>
               </CardHeader>
@@ -184,14 +184,14 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/AY.png" alt="Anshul Kumar Yadav" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Anshul Kumar Yadav</CardTitle>
                 <CardDescription className="text-muted-foreground">ML Engineer</CardDescription>
               </CardHeader>
             </Card>
             <Card className="bg-transparent border-none text-center">
               <CardHeader>
-                <UserCircle className="w-24 h-24 text-primary/50 mx-auto mb-4" />
+                <Image src="/images/SS.png" alt="Sadaf Siddiqui" width={150} height={150} className="mx-auto mb-4" />
                 <CardTitle className="text-2xl">Sadaf Siddiqui</CardTitle>
                 <CardDescription className="text-muted-foreground">Full Stack Developer</CardDescription>
               </CardHeader>
@@ -208,11 +208,11 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center">
             <div className="flex flex-col items-center gap-4 text-muted-foreground">
-              <Building className="w-16 h-16 text-primary" />
+              <Image src="/images/max.png" alt="Max Healthcare" width={150} height={150} />
               <span className="text-2xl font-semibold">Max Healthcare</span>
             </div>
             <div className="flex flex-col items-center gap-4 text-muted-foreground">
-              <Building className="w-16 h-16 text-primary" />
+              <Image src="/images/IIT.jpeg" alt="KCDH, IIT Bombay" width={150} height={150} />
               <span className="text-2xl font-semibold">KCDH, IIT Bombay</span>
             </div>
             <div className="flex flex-col items-center gap-4 text-muted-foreground">
