@@ -4,19 +4,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { Target, Globe, Users, Award, CheckCircle, Brain, UserCircle, Building } from "lucide-react"
-import Hero from "@/components/ui/animated-shader-hero"
 
 export default function AboutPage() {
   return (
     <>
       {/* Hero Section */}
-      <Hero
-        headline={{
-          line1: "Building the Future of",
-          line2: "AI Radiology",
-        }}
-        subtitle="Empowering radiologists and healthcare providers with subspecialty-level diagnostic expertise worldwide."
-      />
+      <section className="py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
+            About Us
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            Empowering radiologists and healthcare providers with subspecialty-level diagnostic expertise worldwide.
+          </p>
+        </div>
+      </section>
 
       {/* Mission Section */}
       <section className="py-20 lg:py-32">

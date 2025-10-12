@@ -7,19 +7,21 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Mail, MapPin, Clock, Calendar, Users, Building, ArrowRight, LifeBuoy } from "lucide-react"
-import Hero from "@/components/ui/animated-shader-hero"
 
 export default function DemoPage() {
   return (
     <>
       {/* Hero Section */}
-      <Hero
-        headline={{
-          line1: "Get a Demo",
-          line2: "",
-        }}
-        subtitle="Experience RadAI’s powerful medical imaging solutions firsthand. Schedule a personalized demonstration tailored to your healthcare facility’s needs."
-      />
+      <section className="py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
+            Get a Demo
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            Experience RadAI’s powerful medical imaging solutions firsthand. Schedule a personalized demonstration tailored to your healthcare facility’s needs.
+          </p>
+        </div>
+      </section>
 
       {/* Form & Info Section */}
       <section className="py-20 lg:py-32">

@@ -3,23 +3,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { CheckCircle, Zap, Shield, Eye, TrendingUp, Workflow, Bone } from "lucide-react"
-import Hero from "@/components/ui/animated-shader-hero"
 
 export default function MedAxisPage() {
   return (
     <>
       {/* Hero Section */}
-      <Hero
-        headline={{
-          line1: "MedAxis",
-          line2: "Automated MSK Alignment Analysis",
-        }}
-        subtitle="Precision orthopedic planning with AI-driven, whole-limb alignment analysis. MedAxis delivers accurate, reproducible measurements in seconds."
-        buttons={{
-          primary: { text: "Request a Demo" },
-          secondary: { text: "Learn More" },
-        }}
-      />
+      <section className="py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
+            MedAxis: Automated MSK Alignment Analysis
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            Precision orthopedic planning with AI-driven, whole-limb alignment analysis. MedAxis delivers accurate, reproducible measurements in seconds.
+          </p>
+        </div>
+      </section>
 
       {/* Key Features Section */}
       <section className="py-20 lg:py-32">

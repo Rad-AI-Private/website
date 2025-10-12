@@ -1,7 +1,6 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Brain } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -22,20 +21,19 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
-              <Brain className="h-8 w-8 text-primary" />
               <span className="text-2xl font-bold text-foreground">RadAI</span>
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-8">
             <Link
-              href="/ai-copilot"
+              href="/ai-companion"
               className={`transition-colors font-medium ${
-                isActive("/ai-copilot")
+                isActive("/ai-companion")
                   ? "text-primary"
                   : "text-muted-foreground hover:text-primary"
               }`}
             >
-              AI Copilot
+              AI Companion
             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -45,7 +43,7 @@ export default function Navigation() {
                     : "text-muted-foreground hover:text-primary"
                 }`}
               >
-                Products
+                Solutions
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem>
@@ -60,16 +58,6 @@ export default function Navigation() {
               </DropdownMenuContent>
             </DropdownMenu>
             <Link
-              href="/about"
-              className={`transition-colors font-medium ${
-                isActive("/about")
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-primary"
-              }`}
-            >
-              About
-            </Link>
-            <Link
               href="/evidence"
               className={`transition-colors font-medium ${
                 isActive("/evidence")
@@ -78,6 +66,16 @@ export default function Navigation() {
               }`}
             >
               Evidence
+            </Link>
+            <Link
+              href="/about"
+              className={`transition-colors font-medium ${
+                isActive("/about")
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-primary"
+              }`}
+            >
+              About Us
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-4">

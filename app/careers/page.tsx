@@ -4,23 +4,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { MapPin, Clock, Users, ArrowRight, Heart, Brain, Zap, Shield, Award, ExternalLink } from "lucide-react"
-import Hero from "@/components/ui/animated-shader-hero"
 
 export default function CareersPage() {
   return (
     <>
       {/* Hero Section */}
-      <Hero
-        headline={{
-          line1: "Join Our Mission",
-          line2: "",
-        }}
-        subtitle="Help us transform healthcare in India through cutting-edge AI technology. Join a team of passionate innovators, clinicians, and technologists."
-        buttons={{
-          primary: { text: "View Open Positions" },
-          secondary: { text: "Learn About Our Culture" },
-        }}
-      />
+      <section className="py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
+            Join Our Mission
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            Help us transform healthcare in India through cutting-edge AI technology. Join a team of passionate innovators, clinicians, and technologists.
+          </p>
+        </div>
+      </section>
 
       {/* Why Join Us */}
       <section className="py-20 lg:py-32 bg-card/20">
