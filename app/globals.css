@@ -12,74 +12,50 @@
   :root {
     --font-sans: var(--font-geist-sans);
     --font-mono: var(--font-geist-mono);
-    /* Updated color tokens to match medical AI design brief */
-    --background: 0 0% 100%; /* #ffffff */
-    --foreground: 220 13% 26%; /* #374151 */
-    --card: 210 40% 98%; /* #f8fafc */
-    --card-foreground: 220 26% 14%; /* #1f2937 */
-    --popover: 0 0% 100%; /* #ffffff */
-    --popover-foreground: 220 13% 26%; /* #374151 */
-    --primary: 220 13% 26%; /* #374151 */
-    --primary-foreground: 0 0% 100%; /* #ffffff */
-    --secondary: 231 48% 48%; /* #6366f1 */
-    --secondary-foreground: 0 0% 100%; /* #ffffff */
-    --muted: 210 40% 98%; /* #f8fafc */
-    --muted-foreground: 220 26% 14%; /* #1f2937 */
-    --accent: 231 48% 48%; /* #6366f1 */
-    --accent-foreground: 0 0% 100%; /* #ffffff */
-    --destructive: 0 84% 60%; /* #dc2626 */
-    --destructive-foreground: 0 0% 100%; /* #ffffff */
-    --border: 220 13% 91%; /* #e5e7eb */
-    --input: 210 40% 98%; /* #f8fafc */
-    --ring: 231 48% 48%; /* #6366f1 */
-    --chart-1: 0 84% 60%; /* #dc2626 */
-    --chart-2: 43 96% 56%; /* #f59e0b */
-    --chart-3: 25 95% 53%; /* #d97706 */
-    --chart-4: 142 76% 73%; /* #4ade80 */
-    --chart-5: 217 91% 60%; /* #3b82f6 */
+    /* Professional & Premium Dark Theme */
+    --background: 220 20% 10%; /* Dark blue-gray */
+    --foreground: 0 0% 98%; /* Almost white for text */
+    --card: 220 20% 13%; /* Slightly lighter than background */
+    --card-foreground: 0 0% 98%;
+    --popover: 220 20% 13%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 50%; /* Gold */
+    --primary-foreground: 220 20% 10%; /* Dark for text on gold */
+    --secondary: 210 40% 96%; /* Light gray-blue */
+    --secondary-foreground: 220 20% 10%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 45 100% 50%; /* Gold */
+    --accent-foreground: 220 20% 10%;
+    --destructive: 0 72% 51%; /* Red */
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 25%;
+    --input: 220 20% 20%;
+    --ring: 45 100% 50%; /* Gold */
     --radius: 0.5rem;
-    --sidebar-background: 210 40% 98%; /* #f8fafc */
-    --sidebar-foreground: 220 13% 26%; /* #374151 */
-    --sidebar-primary: 0 0% 100%; /* #ffffff */
-    --sidebar-primary-foreground: 220 13% 26%; /* #374151 */
-    --sidebar-accent: 231 48% 48%; /* #6366f1 */
-    --sidebar-accent-foreground: 0 0% 100%; /* #ffffff */
-    --sidebar-border: 220 13% 91%; /* #e5e7eb */
-    --sidebar-ring: 231 48% 48%; /* #6366f1 */
   }
+
   .dark {
-    --background: 220 26% 14%; /* #1f2937 */
-    --foreground: 0 0% 98%; /* #fafafa */
-    --card: 220 26% 14%; /* #1f2937 */
-    --card-foreground: 0 0% 98%; /* #fafafa */
-    --popover: 220 26% 14%; /* #1f2937 */
-    --popover-foreground: 0 0% 98%; /* #fafafa */
-    --primary: 0 0% 98%; /* #fafafa */
-    --primary-foreground: 220 26% 14%; /* #1f2937 */
-    --secondary: 231 48% 48%; /* #6366f1 */
-    --secondary-foreground: 0 0% 100%; /* #ffffff */
-    --muted: 220 13% 18%; /* #2d3748 */
-    --muted-foreground: 220 9% 46%; /* #718096 */
-    --accent: 231 48% 48%; /* #6366f1 */
-    --accent-foreground: 0 0% 100%; /* #ffffff */
-    --destructive: 0 84% 60%; /* #dc2626 */
-    --destructive-foreground: 0 0% 98%; /* #fafafa */
-    --border: 220 13% 18%; /* #2d3748 */
-    --input: 220 13% 18%; /* #2d3748 */
-    --ring: 231 48% 48%; /* #6366f1 */
-    --chart-1: 0 84% 60%; /* #dc2626 */
-    --chart-2: 43 96% 56%; /* #f59e0b */
-    --chart-3: 25 95% 53%; /* #d97706 */
-    --chart-4: 142 76% 73%; /* #4ade80 */
-    --chart-5: 217 91% 60%; /* #3b82f6 */
-    --sidebar-background: 220 26% 14%; /* #1f2937 */
-    --sidebar-foreground: 0 0% 98%; /* #fafafa */
-    --sidebar-primary: 231 48% 48%; /* #6366f1 */
-    --sidebar-primary-foreground: 0 0% 100%; /* #ffffff */
-    --sidebar-accent: 220 13% 18%; /* #2d3748 */
-    --sidebar-accent-foreground: 0 0% 98%; /* #fafafa */
-    --sidebar-border: 220 13% 18%; /* #2d3748 */
-    --sidebar-ring: 231 48% 48%; /* #6366f1 */
+    /* Keeping dark theme consistent */
+    --background: 220 20% 10%;
+    --foreground: 0 0% 98%;
+    --card: 220 20% 13%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 20% 13%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 50%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 25%;
+    --input: 220 20% 20%;
+    --ring: 45 100% 50%;
   }
 }
 
