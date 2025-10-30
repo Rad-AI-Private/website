@@ -1,6 +1,10 @@
+'use client'
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { AnimatedText } from "@/components/ui/animated-text";
+import { BentoCard, BentoGrid } from "@/components/ui/animated-bento-grid";
+import { FileText, Award, FileCheck } from "lucide-react";
 
 export default function EvidencePage() {
   const publications = [
@@ -77,68 +81,79 @@ export default function EvidencePage() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-          Evidence and Recognition
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          Our commitment to advancing medical imaging through rigorous research, innovation, and clinical validation.
-        </p>
+        <AnimatedText
+          text="Evidence and Recognition"
+          className="text-4xl md:text-5xl font-bold text-foreground mb-4"
+        />
+        <AnimatedText
+          text="Our commitment to advancing medical imaging through rigorous research, innovation, and clinical validation."
+          className="text-lg text-muted-foreground max-w-3xl mx-auto"
+          animation={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+        />
       </div>
 
       <section className="mb-16">
         <h2 className="text-3xl font-bold text-center mb-8">Publications</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <BentoGrid className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {publications.map((pub, index) => (
-            <Card key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col">
-              <CardHeader>
-                <CardTitle>{pub.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-muted-foreground">
+            <BentoCard key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col p-6 rounded-lg">
+                <CardHeader className="flex flex-row items-center gap-4">
+                    <FileText className="w-8 h-8 text-primary" />
+                    <CardTitle className="text-lg font-bold">{pub.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                <p className="text-muted-foreground text-sm">
                   {pub.journal || pub.conference}
                 </p>
-                <p className="text-muted-foreground">Date: {pub.date}</p>
+                <p className="text-muted-foreground text-sm">Date: {pub.date}</p>
               </CardContent>
               <div className="p-6 pt-0">
-                <Button asChild>
+                <Button asChild variant="link" className="p-0 h-auto">
                   <a href={pub.link} target="_blank" rel="noopener noreferrer">
-                    Read More
+                    Read Publication
                   </a>
                 </Button>
               </div>
-            </Card>
+            </BentoCard>
           ))}
-        </div>
+        </BentoGrid>
       </section>
 
       <section className="mb-16">
         <h2 className="text-3xl font-bold text-center mb-8">Patents</h2>
-        <div className="max-w-2xl mx-auto grid gap-4">
+        <BentoGrid className="grid-cols-1 max-w-4xl mx-auto gap-8">
             {patents.map((patent, index) => (
-                <Card key={index} className="bg-card/50 border-border/50 backdrop-blur-sm">
-                    <CardHeader>
-                        <CardTitle>{patent.title}</CardTitle>
-                        <p className="text-sm text-muted-foreground pt-2">Year: <span className="font-semibold text-primary">{patent.year}</span></p>
+                <BentoCard key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col p-6 rounded-lg">
+                    <CardHeader className="flex flex-row items-center gap-4">
+                        <FileCheck className="w-8 h-8 text-primary" />
+                        <CardTitle className="text-lg font-bold">{patent.title}</CardTitle>
                     </CardHeader>
-                </Card>
+                    <CardContent>
+                        <p className="text-sm text-muted-foreground pt-2">Year: <span className="font-semibold text-primary">{patent.year}</span></p>
+                    </CardContent>
+                </BentoCard>
             ))}
-        </div>
+        </BentoGrid>
       </section>
 
       <section>
         <h2 className="text-3xl font-bold text-center mb-8">Awards</h2>
-        <div className="max-w-2xl mx-auto">
+        <BentoGrid className="grid-cols-1 max-w-4xl mx-auto gap-8">
             {awards.map((award, index) => (
-                <Card key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80">
-                    <CardHeader>
-                        <CardTitle>{award.title}</CardTitle>
+                <BentoCard key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col p-6 rounded-lg">
+                    <CardHeader className="flex flex-row items-center gap-4">
+                        <Award className="w-8 h-8 text-primary" />
+                        <CardTitle className="text-lg font-bold">{award.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="text-muted-foreground">{award.description}</p>
                     </CardContent>
-                </Card>
+                </BentoCard>
             ))}
-        </div>
+        </BentoGrid>
       </section>
     </div>
   );

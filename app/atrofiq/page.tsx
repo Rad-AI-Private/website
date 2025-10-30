@@ -1,8 +1,12 @@
-"use client"
+'use client'
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, Zap, Shield, Eye, TrendingUp, Workflow, Brain, FileText, BarChart, Activity } from "lucide-react"
+import { CheckCircle, Zap, Shield, Eye, TrendingUp, Workflow, Brain, Activity, BarChart } from "lucide-react"
+import { AnimatedText } from "@/components/ui/animated-text"
+import { BentoCard, BentoGrid } from "@/components/ui/animated-bento-grid"
+import Image from "next/image"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function AtrofiQPage() {
   return (
@@ -10,12 +14,18 @@ export default function AtrofiQPage() {
       {/* Hero Section */}
       <section className="py-20 lg:py-32 text-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
-            AtrofiQ: AI-Powered Brain Volumetrics
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Automated, accurate, and reproducible brain structure analysis from MRI scans. AtrofiQ provides objective data for neurological assessment and research.
-          </p>
+          <AnimatedText
+            text="AtrofiQ: AI-Powered Brain Volumetrics"
+            className="text-5xl md:text-6xl font-bold tracking-tight mb-6"
+          />
+          <AnimatedText
+            text="Automated, accurate, and reproducible brain structure analysis from MRI scans. AtrofiQ provides objective data for neurological assessment and research."
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+            animation={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 },
+            }}
+          />
         </div>
       </section>
 
@@ -28,110 +38,69 @@ export default function AtrofiQPage() {
               AtrofiQ delivers precise, automated quantification of brain structures and abnormalities.
             </p>
           </div>
+          <BentoGrid className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <FeatureCard icon={<Brain className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Comprehensive Brain Segmentation" description="Accurately segments and quantifies volumes of 130+ brain regions, including lobes, grey matter, and white matter." />
+            <FeatureCard icon={<Activity className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Lesion Detection & Analysis" description="Automated detection, quantification, and longitudinal tracking of white matter lesions and T1 hypointensities." />
+            <FeatureCard icon={<BarChart className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Normative Data Comparison" description="Compare patient results against a large, age- and sex-matched normative database for clinical context." />
+          </BentoGrid>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-card/50 border-border/50 backdrop-blur-sm text-center transition-all hover:border-primary/50 hover:bg-card/80">
-              <CardHeader className="p-8">
-                <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-primary/20">
-                  <Brain className="w-10 h-10 text-primary" />
-                </div>
-                <CardTitle className="text-xl font-bold">Comprehensive Brain Segmentation</CardTitle>
-              </CardHeader>
-              <CardContent className="px-8 pb-8">
-                <p className="text-muted-foreground">
-                  Accurately segments and quantifies volumes of 130+ brain regions, including lobes, grey matter, and white matter.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card/50 border-border/50 backdrop-blur-sm text-center transition-all hover:border-primary/50 hover:bg-card/80">
-              <CardHeader className="p-8">
-                <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-primary/20">
-                  <Activity className="w-10 h-10 text-primary" />
-                </div>
-                <CardTitle className="text-xl font-bold">Lesion Detection & Analysis</CardTitle>
-              </CardHeader>
-              <CardContent className="px-8 pb-8">
-                <p className="text-muted-foreground">
-                  Automated detection, quantification, and longitudinal tracking of white matter lesions and T1 hypointensities.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card/50 border-border/50 backdrop-blur-sm text-center transition-all hover:border-primary/50 hover:bg-card/80">
-              <CardHeader className="p-8">
-                <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-primary/20">
-                  <BarChart className="w-10 h-10 text-primary" />
-                </div>
-                <CardTitle className="text-xl font-bold">Normative Data Comparison</CardTitle>
-              </CardHeader>
-              <CardContent className="px-8 pb-8">
-                <p className="text-muted-foreground">
-                  Compare patient results against a large, age- and sex-matched normative database for clinical context.
-                </p>
-              </CardContent>
-            </Card>
+      {/* Analysis Section */}
+      <section className="py-20 lg:py-32 bg-muted/30">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="lg:pr-8">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">From Scan to Insight, Instantly</h2>
+              <p className="text-lg text-muted-foreground mb-8">
+                AtrofiQ processes MRI scans to deliver a comprehensive suite of volumetric measurements. The intuitive report presents critical data points and normative comparisons, enabling clinicians to assess neurological conditions with speed and confidence.
+              </p>
+              <Tabs defaultValue="protocols" className="w-full mb-8">
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="protocols">Disease-Specific Protocols</TabsTrigger>
+                  <TabsTrigger value="tracking">Longitudinal Tracking</TabsTrigger>
+                </TabsList>
+                <TabsContent value="protocols" className="mt-6">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-muted-foreground text-sm">
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Dementia & Alzheimer's</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Multiple Sclerosis (MS)</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Traumatic Brain Injury (TBI)</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Epilepsy</strong></span></li>
+                  </ul>
+                </TabsContent>
+                <TabsContent value="tracking" className="mt-6">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-muted-foreground text-sm">
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Monitor changes in <strong>brain volume</strong> over time</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Track <strong>lesion load</strong> progression</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Assess <strong>treatment efficacy</strong> with quantitative data</span></li>
+                  </ul>
+                </TabsContent>
+              </Tabs>
+              <Button size="lg">Request a Demo</Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Reports Section */}
-      <section className="py-20 lg:py-32 bg-card/20">
+      {/* Benefits Section */}
+      <section className="py-20 lg:py-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="max-w-xl">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8">Objective, Actionable Reports</h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                AtrofiQ generates clear, intuitive reports that provide objective data for diagnosis, monitoring, and treatment planning for neurological conditions.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <FileText className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-xl mb-1">Disease-Specific Protocols</h4>
-                    <p className="text-muted-foreground">
-                      Specialized reports for Dementia, Multiple Sclerosis (MS), Traumatic Brain Injury (TBI), and Epilepsy.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <TrendingUp className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-xl mb-1">Longitudinal Tracking</h4>
-                    <p className="text-muted-foreground">
-                      Monitor changes in brain volume and lesion load over time to assess disease progression and treatment efficacy.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <Eye className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-xl mb-1">Visual & Quantitative Data</h4>
-                    <p className="text-muted-foreground">
-                      Combine easy-to-read graphs, charts, and volumetric data for a comprehensive overview.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="text-center">
-              {/* Placeholder for an image or diagram */}
-              <div className="bg-card/50 border-border/50 rounded-lg p-8 aspect-square flex items-center justify-center">
-                <p className="text-muted-foreground">[Illustrative Image: AtrofiQ Report]</p>
-              </div>
-            </div>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Enhance Neurological Assessment</h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              AtrofiQ empowers clinicians with objective data to make more informed decisions.
+            </p>
           </div>
+          <BentoGrid className="grid-cols-1 md:grid-cols-3 gap-8">
+            <BenefitItem icon={<TrendingUp className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Improved Diagnostic Confidence" description="Objective volumetric data aids in the early and accurate diagnosis of neurological disorders." />
+            <BenefitItem icon={<Zap className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Efficient Workflow" description="Automated analysis saves valuable time for neuroradiologists and referring physicians." />
+            <BenefitItem icon={<Eye className="w-12 h-12 mx-auto mb-4 text-primary" />} title="Personalized Patient Care" description="Tailor treatment strategies based on quantitative changes in brain structure and lesion load." />
+          </BentoGrid>
         </div>
       </section>
 
       {/* Workflow Section */}
-      <section className="py-20 lg:py-32">
+      <section className="py-20 lg:py-32 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Fully Automated & Integrated</h2>
@@ -139,15 +108,14 @@ export default function AtrofiQPage() {
               AtrofiQ processes MRI scans automatically and delivers results directly to your PACS.
             </p>
           </div>
-          <div className="relative">
-            {/* Replace with a real workflow diagram */}
+          <BentoCard className="relative bg-card/50 border-border/50 backdrop-blur-sm p-8 rounded-lg">
             <Workflow className="w-full h-auto text-primary/10" />
             <div className="absolute inset-0 flex flex-col justify-around text-center">
-                <p className="text-muted-foreground font-semibold">1. MRI Scan Acquisition</p>
-                <p className="text-muted-foreground font-semibold">2. Secure Cloud Processing</p>
-                <p className="text-muted-foreground font-semibold">3. Report in PACS/Viewer</p>
+                <p className="text-muted-foreground font-semibold text-lg">1. MRI Scan Acquisition</p>
+                <p className="text-muted-foreground font-semibold text-lg">2. Secure Cloud Processing</p>
+                <p className="text-muted-foreground font-semibold text-lg">3. Report in PACS/Viewer</p>
             </div>
-          </div>
+          </BentoCard>
         </div>
       </section>
 
@@ -171,3 +139,19 @@ export default function AtrofiQPage() {
     </>
   )
 }
+
+const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
+  <BentoCard className="bg-card/50 border-border/50 backdrop-blur-sm text-center transition-all hover:border-primary/50 hover:bg-card/80 p-8 rounded-lg">
+    {icon}
+    <CardTitle className="text-xl font-bold mb-4">{title}</CardTitle>
+    <p className="text-muted-foreground">{description}</p>
+  </BentoCard>
+)
+
+const BenefitItem = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
+    <BentoCard className="bg-card/50 border-border/50 backdrop-blur-sm text-center transition-all hover:border-primary/50 hover:bg-card/80 p-8 rounded-lg">
+      {icon}
+      <h4 className="font-semibold text-xl mb-1">{title}</h4>
+      <p className="text-muted-foreground">{description}</p>
+    </BentoCard>
+)
