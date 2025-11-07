@@ -107,11 +107,17 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				aurora: {
+					'0%': { backgroundPosition: '50% 50%, 50% 50%' },
+					'50%': { backgroundPosition: '40% 60%, 60% 40%' },
+					'100%': { backgroundPosition: '50% 50%, 50% 50%' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'aurora': 'aurora 18s ease-in-out infinite'
 			}
 		}
 	},

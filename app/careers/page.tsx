@@ -6,33 +6,35 @@ import { Badge } from "@/components/ui/badge"
 import { MapPin, Clock, Users, ArrowRight, Heart, Brain, Zap, Shield, Award, ExternalLink } from "lucide-react"
 import { AnimatedText } from "@/components/ui/animated-text"
 import { BentoCard, BentoGrid } from "@/components/ui/animated-bento-grid"
+import { motion } from "framer-motion"
+import AuroraBackground from "../components/AuroraBackground"
 
 export default function CareersPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 text-center">
+      <AuroraBackground className="text-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedText
             text="Join Our Mission"
-            className="text-5xl md:text-6xl font-bold tracking-tight mb-6"
+            className="text-5xl md:text-6xl font-bold mb-6 display-1 text-balance"
           />
           <AnimatedText
             text="Help us transform healthcare in India through cutting-edge AI technology. Join a team of passionate innovators, clinicians, and technologists."
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto text-balance"
             animation={{
               hidden: { opacity: 0, y: 20 },
               visible: { opacity: 1, y: 0 },
             }}
           />
         </div>
-      </section>
+      </AuroraBackground>
 
       {/* Why Join Us Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
+      <section className="section bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Why Join RadAI?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground display-2 text-balance">Why Join RadAI?</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               Be part of a mission-driven company that is making a real difference in healthcare.
             </p>
@@ -47,10 +49,10 @@ export default function CareersPage() {
       </section>
 
       {/* Open Positions Section */}
-      <section id="open-positions" className="py-20 lg:py-32">
+      <section id="open-positions" className="section">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Open Positions</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground display-2 text-balance">Open Positions</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               Join our team and help shape the future of medical AI.
             </p>
@@ -81,10 +83,10 @@ export default function CareersPage() {
       </section>
 
       {/* Company Culture Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
+      <section className="section bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Our Culture</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground display-2 text-balance">Our Culture</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               What it is like to work at RadAI.
             </p>
@@ -98,7 +100,7 @@ export default function CareersPage() {
                 <CultureValue icon={<Users />} title="Collaborative Spirit" description="We believe the best solutions come from diverse teams working together towards a common goal." />
               </div>
             </BentoCard>
-            <BentoCard className="bg-card/50 border-border/50 backdrop-blur-sm p-8 rounded-lg">
+            <BentoCard className="bg-card/50 border-border/50 backdrop-blur-sm p-8 rounded-lg elevated-card">
               <CardHeader>
                 <CardTitle className="text-3xl font-bold mb-6">Perks & Benefits</CardTitle>
               </CardHeader>
@@ -117,20 +119,67 @@ export default function CareersPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-32 bg-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to Join Our Mission?</h2>
-          <p className="text-lg max-w-2xl mx-auto mb-10 text-primary-foreground/80">
-            Help us transform healthcare in India through innovative AI technology. We are always looking for passionate individuals to join our team.
-          </p>
-          <div className="flex justify-center gap-6">
-            <Button size="xl" variant="secondary" asChild>
-              <a href="#open-positions">View Open Positions</a>
-            </Button>
-            <Button size="xl" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-primary">
-              Send Us Your Resume
-            </Button>
-          </div>
+      <section className="relative py-24 md:py-32 overflow-hidden">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent"></div>
+        
+        {/* Animated Orbs */}
+        <motion.div 
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        ></motion.div>
+        <motion.div 
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        ></motion.div>
+        
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white display-1 text-balance">Ready to Join Our Mission?</h2>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-12 text-white/90 text-balance">
+              Help us transform healthcare in India through innovative AI technology. We are always looking for passionate individuals to join our team.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+              <Button 
+                size="xl" 
+                variant="secondary"
+                className="bg-white text-primary hover:bg-white/90 hover:shadow-lg hover:scale-105 transition-all duration-300 font-semibold px-8 py-6 text-lg"
+                asChild
+              >
+                <a href="#open-positions">View Open Positions</a>
+              </Button>
+              <Button 
+                size="xl" 
+                variant="outline"
+                className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white hover:shadow-lg hover:scale-105 transition-all duration-300 backdrop-blur-sm font-semibold px-8 py-6 text-lg"
+              >
+                Send Us Your Resume
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </>

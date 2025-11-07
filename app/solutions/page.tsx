@@ -27,15 +27,15 @@ const solutions = [
 
 export default function SolutionsPage() {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 section">
       <div className="text-center mb-12">
         <AnimatedText
           text="Our Solutions"
-          className="text-4xl md:text-5xl font-bold text-foreground mb-4"
+          className="text-4xl md:text-5xl font-bold text-foreground mb-4 display-2 text-balance"
         />
         <AnimatedText
           text="Purpose-built AI modules for high-impact radiology workflows."
-          className="text-lg text-muted-foreground max-w-3xl mx-auto"
+          className="text-lg text-muted-foreground max-w-3xl mx-auto text-balance"
           animation={{
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0 },
@@ -45,7 +45,7 @@ export default function SolutionsPage() {
 
       <BentoGrid className="grid-cols-1 md:grid-cols-3 gap-8">
         {solutions.map((solution, index) => (
-          <BentoCard key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col p-6 rounded-lg">
+          <BentoCard key={index} className="bg-card/50 border-border/50 backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-card/80 flex flex-col p-6 rounded-lg elevated-card">
             <CardHeader>
               <CardTitle className="text-2xl font-bold">{solution.name}</CardTitle>
             </CardHeader>

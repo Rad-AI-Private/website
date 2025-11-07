@@ -7,33 +7,35 @@ import { AnimatedText } from "@/components/ui/animated-text"
 import { BentoCard, BentoGrid } from "@/components/ui/animated-bento-grid"
 import Image from "next/image"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { motion } from "framer-motion"
+import AuroraBackground from "../components/AuroraBackground"
 
 export default function MedAxisPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 text-center">
+      <AuroraBackground className="text-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedText
             text="MedAxis: Automated MSK Alignment Analysis"
-            className="text-5xl md:text-6xl font-bold tracking-tight mb-6"
+            className="text-5xl md:text-6xl font-bold mb-6 display-1 text-balance"
           />
           <AnimatedText
             text="Precision orthopedic planning with AI-driven, whole-limb alignment analysis. MedAxis delivers accurate, reproducible measurements in seconds."
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto text-balance"
             animation={{
               hidden: { opacity: 0, y: 20 },
               visible: { opacity: 1, y: 0 },
             }}
           />
         </div>
-      </section>
+      </AuroraBackground>
 
       {/* Key Features Section */}
-      <section className="py-20 lg:py-32">
+      <section className="section">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Key Features</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">Key Features</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               MedAxis provides automated, precise measurements for critical orthopedic parameters.
             </p>
@@ -47,11 +49,11 @@ export default function MedAxisPage() {
       </section>
 
       {/* Analysis Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
+      <section className="section bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="lg:pr-8">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">From Image to Insight, Instantly</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">From Image to Insight, Instantly</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 MedAxis processes full-limb X-rays to deliver a comprehensive suite of anatomical measurements. The intuitive interface presents critical data points and visual overlays, enabling surgeons to assess alignment and plan interventions with unparalleled speed and confidence.
               </p>
@@ -80,7 +82,7 @@ export default function MedAxisPage() {
               </Tabs>
               <Button size="lg">Request a Demo</Button>
             </div>
-            <BentoCard className="bg-card/50 border-border/50 p-6 backdrop-blur-sm">
+            <BentoCard className="bg-card/50 border-border/50 p-6 backdrop-blur-sm elevated-card">
                 <Image
                   src="/images/analysis.png"
                   alt="MedAxis Analysis Interface"
@@ -94,10 +96,10 @@ export default function MedAxisPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 lg:py-32">
+      <section className="section">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Streamline Pre-operative Planning</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">Streamline Pre-operative Planning</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               MedAxis provides surgeons with the accurate, reliable data they need to make confident pre-operative decisions and improve surgical outcomes.
             </p>
@@ -110,41 +112,68 @@ export default function MedAxisPage() {
         </div>
       </section>
 
-      {/* Workflow Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Integrated into Your Surgical Workflow</h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              MedAxis delivers results directly into your PACS or pre-operative planning software.
-            </p>
-          </div>
-          <BentoCard className="relative bg-card/50 border-border/50 backdrop-blur-sm p-8 rounded-lg">
-            <Workflow className="w-full h-auto text-primary/10" />
-            <div className="absolute inset-0 flex flex-col justify-around text-center">
-                <p className="text-muted-foreground font-semibold text-lg">1. Full-Limb X-Ray</p>
-                <p className="text-muted-foreground font-semibold text-lg">2. AI-Powered Analysis</p>
-                <p className="text-muted-foreground font-semibold text-lg">3. Measurements in Planner</p>
-            </div>
-          </BentoCard>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-20 lg:py-32 bg-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Bring Precision to Your Orthopedic Practice</h2>
-          <p className="text-lg max-w-2xl mx-auto mb-10 text-primary-foreground/80">
-            Discover how MedAxis can streamline your pre-operative planning and improve surgical accuracy.
-          </p>
-          <div className="flex justify-center gap-6">
-            <Button size="xl" variant="secondary" asChild>
-              <a href="/demo">Request a Demo</a>
-            </Button>
-            <Button size="xl" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-primary">
-              Download Brochure
-            </Button>
-          </div>
+      <section className="relative py-24 md:py-32 overflow-hidden">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent"></div>
+        
+        {/* Animated Orbs */}
+        <motion.div 
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        ></motion.div>
+        <motion.div 
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        ></motion.div>
+        
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white display-1 text-balance">Bring Precision to Your Orthopedic Practice</h2>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-12 text-white/90 text-balance">
+              Discover how MedAxis can streamline your pre-operative planning and improve surgical accuracy.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+              <Button 
+                size="xl" 
+                variant="secondary"
+                className="bg-white text-primary hover:bg-white/90 hover:shadow-lg hover:scale-105 transition-all duration-300 font-semibold px-8 py-6 text-lg"
+                asChild
+              >
+                <a href="/demo">Request a Demo</a>
+              </Button>
+              <Button 
+                size="xl" 
+                variant="outline"
+                className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white hover:shadow-lg hover:scale-105 transition-all duration-300 backdrop-blur-sm font-semibold px-8 py-6 text-lg"
+              >
+                Download Brochure
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </>

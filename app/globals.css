@@ -6,56 +6,131 @@
   .text-balance {
     text-wrap: balance;
   }
+  .section {
+    padding-block: var(--spacing-section);
+  }
+  .hero {
+    position: relative;
+    background-image: var(--gradient-subtle);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(600px 200px at 50% -50px, hsl(var(--primary)/0.12), transparent 70%);
+  }
+  .elevated-card {
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 300ms var(--transition-smooth), transform 300ms var(--transition-smooth);
+  }
+  .elevated-card:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-1px);
+  }
+  .display-1 {
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .display-2 {
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
 }
 
 @layer base {
   :root {
     --font-sans: var(--font-geist-sans);
     --font-mono: var(--font-geist-mono);
-    /* Professional & Premium Dark Theme */
-    --background: 220 20% 10%; /* Dark blue-gray */
-    --foreground: 0 0% 98%; /* Almost white for text */
-    --card: 220 20% 13%; /* Slightly lighter than background */
-    --card-foreground: 0 0% 98%;
-    --popover: 220 20% 13%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 45 100% 50%; /* Gold */
-    --primary-foreground: 220 20% 10%; /* Dark for text on gold */
-    --secondary: 210 40% 96%; /* Light gray-blue */
-    --secondary-foreground: 220 20% 10%;
-    --muted: 220 20% 20%;
-    --muted-foreground: 220 15% 65%;
-    --accent: 45 100% 50%; /* Gold */
-    --accent-foreground: 220 20% 10%;
-    --destructive: 0 72% 51%; /* Red */
+    /* Premium Sophisticated Medical-Tech Palette */
+    /* Backgrounds - Deep, rich, luxurious */
+    --background: 222 47% 8%;   /* #0A0E1A - premium deep navy */
+    --foreground: 210 38% 98%;  /* #FAFBFC - refined near-white */
+
+    /* Surfaces - Rich with subtle warmth */
+    --card: 220 42% 13%;        /* #151B28 - sophisticated slate */
+    --card-foreground: 210 38% 98%;
+    --popover: 220 42% 13%;
+    --popover-foreground: 210 38% 98%;
+
+    /* Accents - Refined, elegant, sophisticated */
+    --primary: 194 85% 52%;     /* #0EB8D9 - refined cyan-blue */
+    --primary-foreground: 222 47% 8%;
+    --secondary: 172 65% 48%;    /* #27C4B6 - elegant teal */
+    --secondary-foreground: 222 47% 8%;
+
+    /* Support - Sophisticated neutrals */
+    --muted: 218 25% 20%;       /* refined muted surfaces */
+    --muted-foreground: 213 18% 75%; /* elegant secondary text */
+    --accent: 258 75% 58%;      /* #8B5CF6 - subtle violet accent */
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 70% 52%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 20% 25%;
-    --input: 220 20% 20%;
-    --ring: 45 100% 50%; /* Gold */
+
+    /* Controls - Refined borders and inputs */
+    --border: 220 25% 28%;
+    --input: 218 25% 20%;
+    --ring: 194 85% 52%;
+
     --radius: 0.5rem;
+
+    /* Premium gradients - Sophisticated, refined */
+    --gradient-primary: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(220 42% 13%) 40%, hsl(194 85% 25%) 100%);
+    --gradient-secondary: radial-gradient(1400px 700px at 50% -250px, hsl(194 85% 30%/0.25), transparent 65%), radial-gradient(1200px 600px at 110% 15%, hsl(172 65% 30%/0.15), transparent 65%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(220 42% 13%) 55%, hsl(222 47% 8%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(218 25% 15%/0.5), transparent);
+
+    /* Premium shadows - Deep, luxurious depth */
+    --shadow-medical: 0 12px 40px -12px hsl(194 85% 25%/0.35), 0 8px 20px -8px hsl(222 47% 8%/0.7);
+    --shadow-card: 0 8px 24px -8px hsl(222 47% 5%/0.4), inset 0 1px 0 0 hsl(0 0% 100%/0.03);
+    --shadow-elevated: 0 24px 72px -24px hsl(194 85% 25%/0.3), 0 12px 32px -12px hsl(222 47% 8%/0.5);
+
+    /* Layout rhythm */
+    --spacing-section: 6rem;
+    --spacing-content: 2rem;
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .dark {
-    /* Keeping dark theme consistent */
-    --background: 220 20% 10%;
-    --foreground: 0 0% 98%;
-    --card: 220 20% 13%;
-    --card-foreground: 0 0% 98%;
-    --popover: 220 20% 13%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 45 100% 50%;
-    --primary-foreground: 220 20% 10%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 220 20% 10%;
-    --muted: 220 20% 20%;
-    --muted-foreground: 220 15% 65%;
-    --accent: 45 100% 50%;
-    --accent-foreground: 220 20% 10%;
-    --destructive: 0 72% 51%;
+    /* Premium dark theme - mirrors refined palette */
+    --background: 222 47% 8%;
+    --foreground: 210 38% 98%;
+    --card: 220 42% 13%;
+    --card-foreground: 210 38% 98%;
+    --popover: 220 42% 13%;
+    --popover-foreground: 210 38% 98%;
+    --primary: 194 85% 52%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 172 65% 48%;
+    --secondary-foreground: 222 47% 8%;
+    --muted: 218 25% 20%;
+    --muted-foreground: 213 18% 75%;
+    --accent: 258 75% 58%;
+    --accent-foreground: 222 47% 8%;
+    --destructive: 0 70% 52%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 20% 25%;
-    --input: 220 20% 20%;
-    --ring: 45 100% 50%;
+    --border: 220 25% 28%;
+    --input: 218 25% 20%;
+    --ring: 194 85% 52%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(220 42% 13%) 40%, hsl(194 85% 25%) 100%);
+    --gradient-secondary: radial-gradient(1400px 700px at 50% -250px, hsl(194 85% 30%/0.25), transparent 65%), radial-gradient(1200px 600px at 110% 15%, hsl(172 65% 30%/0.15), transparent 65%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(220 42% 13%) 55%, hsl(222 47% 8%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(218 25% 15%/0.5), transparent);
+
+    --shadow-medical: 0 12px 40px -12px hsl(194 85% 25%/0.35), 0 8px 20px -8px hsl(222 47% 8%/0.7);
+    --shadow-card: 0 8px 24px -8px hsl(222 47% 5%/0.4), inset 0 1px 0 0 hsl(0 0% 100%/0.03);
+    --shadow-elevated: 0 24px 72px -24px hsl(194 85% 25%/0.3), 0 12px 32px -12px hsl(222 47% 8%/0.5);
+
+    --spacing-section: 6rem;
+    --spacing-content: 2rem;
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
 
@@ -65,5 +140,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { 
+    background-color: hsl(var(--primary)/0.28); 
+    color: hsl(var(--foreground)); 
+  }
+  ::-moz-selection { 
+    background-color: hsl(var(--primary)/0.28); 
+    color: hsl(var(--foreground)); 
   }
 }

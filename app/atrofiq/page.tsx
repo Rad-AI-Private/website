@@ -7,33 +7,35 @@ import { AnimatedText } from "@/components/ui/animated-text"
 import { BentoCard, BentoGrid } from "@/components/ui/animated-bento-grid"
 import Image from "next/image"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { motion } from "framer-motion"
+import AuroraBackground from "../components/AuroraBackground"
 
 export default function AtrofiQPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="py-20 lg:py-32 text-center">
+      <AuroraBackground className="text-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedText
             text="AtrofiQ: AI-Powered Brain Volumetrics"
-            className="text-5xl md:text-6xl font-bold tracking-tight mb-6"
+            className="text-5xl md:text-6xl font-bold mb-6 display-1 text-balance"
           />
           <AnimatedText
             text="Automated, accurate, and reproducible brain structure analysis from MRI scans. AtrofiQ provides objective data for neurological assessment and research."
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto text-balance"
             animation={{
               hidden: { opacity: 0, y: 20 },
               visible: { opacity: 1, y: 0 },
             }}
           />
         </div>
-      </section>
+      </AuroraBackground>
 
       {/* Key Features Section */}
-      <section className="py-20 lg:py-32">
+      <section className="section">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Key Features</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">Key Features</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               AtrofiQ delivers precise, automated quantification of brain structures and abnormalities.
             </p>
@@ -47,13 +49,13 @@ export default function AtrofiQPage() {
       </section>
 
       {/* Analysis Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
+      <section className="section bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="lg:pr-8">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">From Scan to Insight, Instantly</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">From Scan to Insight, Instantly</h2>
               <p className="text-lg text-muted-foreground mb-8">
-                AtrofiQ processes MRI scans to deliver a comprehensive suite of volumetric measurements. The intuitive report presents critical data points and normative comparisons, enabling clinicians to assess neurological conditions with speed and confidence.
+                AtrofiQ processes T1-weighted MRI scans to deliver automated brain volume analysis, cortical thickness mapping, and normative database comparisons. AI-generated reports present critical data points with percentile-based summaries, enabling clinicians to assess neurological conditions with precision and confidence.
               </p>
               <Tabs defaultValue="protocols" className="w-full mb-8">
                 <TabsList className="grid w-full grid-cols-2">
@@ -63,30 +65,53 @@ export default function AtrofiQPage() {
                 <TabsContent value="protocols" className="mt-6">
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-muted-foreground text-sm">
                     <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Dementia & Alzheimer's</strong></span></li>
-                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Multiple Sclerosis (MS)</strong></span></li>
                     <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Traumatic Brain Injury (TBI)</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Multiple Sclerosis (MS)</strong></span></li>
                     <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Epilepsy</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>MCI</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span><strong>Neuropsychiatric Conditions</strong></span></li>
                   </ul>
                 </TabsContent>
                 <TabsContent value="tracking" className="mt-6">
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-muted-foreground text-sm">
-                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Monitor changes in <strong>brain volume</strong> over time</span></li>
-                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Track <strong>lesion load</strong> progression</span></li>
-                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Assess <strong>treatment efficacy</strong> with quantitative data</span></li>
+                  <ul className="grid grid-cols-1 gap-y-3 text-muted-foreground text-sm">
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Track brain volume changes across <strong>multiple time points</strong></span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Quantify <strong>rate of atrophy</strong> per structure</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Visual <strong>change maps</strong> to communicate progression</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" /><span>Early detection of deviation from <strong>normal aging trajectories</strong></span></li>
                   </ul>
                 </TabsContent>
               </Tabs>
               <Button size="lg">Request a Demo</Button>
+            </div>
+            
+            {/* Brain MRI Image */}
+            <div className="flex items-center justify-center">
+              <div className="relative w-full max-w-lg">
+                <div className="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-card via-card/95 to-card/90 border border-border/50 shadow-elevated p-6">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 pointer-events-none"></div>
+                  <Image
+                    src="/images/brain-mri.png"
+                    alt="Brain MRI scan - sagittal view showing detailed brain structures"
+                    fill
+                    className="object-contain p-2"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    priority={false}
+                  />
+                  {/* Decorative corner accent */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full blur-2xl"></div>
+                  <div className="absolute bottom-0 left-0 w-24 h-24 bg-secondary/10 rounded-tr-full blur-xl"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 lg:py-32">
+      <section className="section">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Enhance Neurological Assessment</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">Enhance Neurological Assessment</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               AtrofiQ empowers clinicians with objective data to make more informed decisions.
             </p>
@@ -100,40 +125,106 @@ export default function AtrofiQPage() {
       </section>
 
       {/* Workflow Section */}
-      <section className="py-20 lg:py-32 bg-muted/30">
+      <section className="section bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Fully Automated & Integrated</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 display-2 text-balance">Fully Automated & Integrated</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               AtrofiQ processes MRI scans automatically and delivers results directly to your PACS.
             </p>
           </div>
-          <BentoCard className="relative bg-card/50 border-border/50 backdrop-blur-sm p-8 rounded-lg">
-            <Workflow className="w-full h-auto text-primary/10" />
-            <div className="absolute inset-0 flex flex-col justify-around text-center">
-                <p className="text-muted-foreground font-semibold text-lg">1. MRI Scan Acquisition</p>
-                <p className="text-muted-foreground font-semibold text-lg">2. Secure Cloud Processing</p>
-                <p className="text-muted-foreground font-semibold text-lg">3. Report in PACS/Viewer</p>
+          
+          {/* Coming Soon Banner */}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-secondary/20 border-2 border-primary/30 backdrop-blur-sm">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.1),transparent_70%)]"></div>
+            <div className="relative z-10 py-20 md:py-28 px-8 text-center">
+              <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary/20 mb-8 animate-pulse">
+                <Brain className="w-12 h-12 text-primary" />
+              </div>
+              <h3 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-foreground">
+                Coming Soon
+              </h3>
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-8">
+                AtrofiQ is currently in development. We're working hard to bring you this revolutionary AI-powered brain volumetrics solution for precise neurological assessment.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button size="lg" variant="default" asChild>
+                  <a href="/demo">Request Early Access</a>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="/about">Contact Us</a>
+                </Button>
+              </div>
             </div>
-          </BentoCard>
+            {/* Decorative elements */}
+            <div className="absolute top-0 left-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+            <div className="absolute bottom-0 right-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-32 bg-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Advance Your Neurological Practice</h2>
-          <p className="text-lg max-w-2xl mx-auto mb-10 text-primary-foreground/80">
-            Discover how AtrofiQ can bring objective, quantitative insights to your neurological assessments.
-          </p>
-          <div className="flex justify-center gap-6">
-            <Button size="xl" variant="secondary" asChild>
-              <a href="/demo">Request a Demo</a>
-            </Button>
-            <Button size="xl" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-primary">
-              View Sample Report
-            </Button>
-          </div>
+      <section className="relative py-24 md:py-32 overflow-hidden">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent"></div>
+        
+        {/* Animated Orbs */}
+        <motion.div 
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        ></motion.div>
+        <motion.div 
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        ></motion.div>
+        
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white display-1 text-balance">Advance Your Neurological Practice</h2>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-12 text-white/90 text-balance">
+              Discover how AtrofiQ can bring objective, quantitative insights to your neurological assessments.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+              <Button 
+                size="xl" 
+                variant="secondary"
+                className="bg-white text-primary hover:bg-white/90 hover:shadow-lg hover:scale-105 transition-all duration-300 font-semibold px-8 py-6 text-lg"
+                asChild
+              >
+                <a href="/demo">Request a Demo</a>
+              </Button>
+              <Button 
+                size="xl" 
+                variant="outline"
+                className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white hover:shadow-lg hover:scale-105 transition-all duration-300 backdrop-blur-sm font-semibold px-8 py-6 text-lg"
+              >
+                View Sample Report
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </>
